@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, TrainFront, BedDouble, Users, Headphones, ShoppingBag } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { Helmet } from "react-helmet-async";
 import { SEO } from "@/components/SEO";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { supabase } from "@/integrations/supabase/client";
@@ -164,7 +165,11 @@ const About = () => {
   return (
     <div dir={ar ? "rtl" : "ltr"} className="about-page min-h-screen pb-24">
       <SEO url="/about" title={undefined} description={t.lede} />
-      <title>{t.seoTitle}</title>
+      <Helmet>
+        <title>{t.seoTitle}</title>
+        <meta property="og:title" content={t.seoTitle} />
+        <meta name="twitter:title" content={t.seoTitle} />
+      </Helmet>
 
       <header className="relative h-[62vh] min-h-[380px] w-full overflow-hidden">
         <img src={heroDelta} alt="" className="absolute inset-0 h-full w-full object-cover" />

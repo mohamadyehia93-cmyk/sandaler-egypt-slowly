@@ -140,6 +140,7 @@ const Profile = () => {
     { label: lang === "ar" ? "شاراتك" : "Your badges", path: "/profile/badges" },
     { label: t("profile.settings"), path: "/profile/settings" },
     { label: t("profile.help_support"), path: "/profile/help" },
+    { label: lang === "ar" ? "عن صندل" : "About Sandal", path: "/about" },
   ];
 
   return (
