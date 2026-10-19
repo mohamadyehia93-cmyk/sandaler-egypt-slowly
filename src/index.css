@@ -233,3 +233,16 @@ html, body {
 .leaflet-control-attribution { font-size: 10px; max-width: 100%; white-space: normal; }
 .city-cluster { background: transparent; }
 .city-cluster-bubble { width: 36px; height: 36px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-weight: 700; font-size: 13px; border: 3px solid hsl(var(--background)); box-shadow: 0 2px 6px hsl(var(--foreground) / 0.3); }
+
+/* About page editorial palette */
+:root {
+  --about-cream: 43 41% 95%;
+  --about-paper: 45 100% 98%;
+  --about-ink: 189 62% 22%;
+  --about-ochre: 33 73% 41%;
+  --about-ochre-light: 36 80% 70%;
+}
+.about-page { background: hsl(var(--about-cream)); }
+.about-paper { background: hsl(var(--about-paper)); border: 1px solid hsl(var(--about-ink) / 0.1); }
+.about-serif { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 600; }
+.about-ar { font-family: "Cairo", sans-serif; font-weight: 700; }

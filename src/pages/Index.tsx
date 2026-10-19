@@ -17,7 +17,7 @@ import HomeCausesSection from "@/components/HomeCausesSection";
 import EventsSection from "@/components/EventsSection";
 import CollectionsSection from "@/components/CollectionsSection";
 import Partners from "@/components/Partners";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { HOME_PURPOSE_LINE } from "@/content/siteCopy";
 import { useI18n } from "@/lib/i18n";
 import { CardSizeContext } from "@/components/cardSize";
@@ -36,6 +36,13 @@ const Index = () => {
   const [searchParams] = useSearchParams();
   const [scrolled, setScrolled] = useState(false);
   const [whyOpen, setWhyOpen] = useState(false);
+  const [showNewStrip, setShowNewStrip] = useState(() => {
+    try { return localStorage.getItem("sandal_about_strip_dismissed") !== "1"; } catch { return true; }
+  });
+  const dismissStrip = () => {
+    setShowNewStrip(false);
+    try { localStorage.setItem("sandal_about_strip_dismissed", "1"); } catch { /* ignore */ }
+  };
   const [filter, setFilter] = useState<DiscoverFilterId>("all");
   const navigate = useNavigate();
   const { data: dbEvents = [] } = useEvents();
@@ -114,6 +121,17 @@ const Index = () => {
           {lang === "ar" ? "من نحن" : "About Sandal"}
         </button>
       </p>
+
+      {showNewStrip && (
+        <div className="mx-4 mb-4 max-w-5xl md:mx-auto flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 ps-3">
+          <button onClick={() => navigate("/about")} className="flex-1 text-start py-2.5 text-[13px] font-semibold text-primary-dark min-h-[44px]">
+            {lang === "ar" ? "أول مرة هنا؟ اعرف صندل بيعمل إيه ←" : "New here? See what Sandal is and how it works →"}
+          </button>
+          <button onClick={dismissStrip} aria-label={lang === "ar" ? "إغلاق" : "Dismiss"} className="tap-target text-muted-foreground">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       <DiscoverFilters active={filter} onChange={setFilter} />
 

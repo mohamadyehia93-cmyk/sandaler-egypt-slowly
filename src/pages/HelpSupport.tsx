@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, MessageCircle, ChevronDown, ChevronUp, BookOpen } from "lucide-react";
+import { ArrowLeft, MessageCircle, Info, ChevronDown, ChevronUp, BookOpen } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useState } from "react";
 
@@ -38,6 +38,12 @@ const HelpSupport = () => {
         ar: "راسل المضيف أو المرشد أو المنظّم مباشرة من صفحة إعلانه.",
       },
       to: "/inbox",
+    },
+    {
+      icon: Info,
+      label: { en: "About Sandal", ar: "عن صندل" },
+      desc: { en: "What Sandal is and who provides the services.", ar: "صندل بيعمل إيه ومين بيقدم الخدمات." },
+      to: "/about",
     },
   ];
 
